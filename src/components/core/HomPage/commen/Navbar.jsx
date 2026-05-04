@@ -125,40 +125,44 @@ const Navbar = () => {
         <div className='flex gap-x-4 items-center'>
 
             {
-                user && user?.accountType != "Instructor" && (
-                    <Link to="/dashboard/cart" className='relative'>
-                        <AiOutlineShoppingCart />
-                        {
-                            totalItems > 0 && (
-                                <span>
+                user && user?.accountType !== "Instructor" && (
+                    <>
+                        <Link to="/dashboard/cart" className='relative'>
+                            <AiOutlineShoppingCart />
+                            {totalItems > 0 && (
+                                <span className="absolute -top-2 -right-2 bg-richblack-700 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                                     {totalItems}
                                 </span>
-                            )
-                        }
-                    </Link>
+                            )}
+                        </Link>
+                        <Link to="/dashboard/my-profile">
+                            <button className='border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md hover:bg-richblack-700 transition-all'>
+                                Dashboard
+                            </button>
+                        </Link>
+                    </>
                 )
             }
             {
                 token === null && (
-                    <Link to="/login">
-                        <button className='border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md'>
-                            Log in
-                        </button>
-                    </Link>
+                    <>
+                        <Link to="/login">
+                            <button className='border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md hover:bg-richblack-700 transition-all'>
+                                Log in
+                            </button>
+                        </Link>
+                        <Link to="/signup">
+                            <button className='border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md hover:bg-richblack-700 transition-all'>
+                                Sign Up
+                            </button>
+                        </Link>
+                    </>
                 )
             }
             {
-                token === null && (
-                    <Link to="/signup">
-                        <button  className='border border-richblack-700 bg-richblack-800 px-[12px] py-[8px] text-richblack-100 rounded-md'>
-                            Sign Up
-                        </button>
-                    </Link>
-                )
-            }
-            {
-                token !== null && <ProfileDropDown />
-            }
+                token !== null && user?.accountType === "Instructor" && (
+                    <ProfileDropDown />
+                )}
             
         </div>
 

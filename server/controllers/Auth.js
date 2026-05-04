@@ -213,10 +213,22 @@ exports.sendotp = async (req, res) => {
 		const otpPayload = { email, otp };
 		const otpBody = await OTP.create(otpPayload);
 		console.log("OTP Body", otpBody);
+		
+		const emailTemplate = require("../mail/templates/emailVerificationTemplate");
+		try {
+			const emailResponse = await mailSender(
+				email,
+				"StudyNotion - OTP Verification",
+				emailTemplate(otp)
+			);
+			console.log("Email sent successfully:", emailResponse.response);
+		} catch (error) {
+			console.error("Email sending failed:", error);
+		}
+		
 		res.status(200).json({
 			success: true,
 			message: `OTP Sent Successfully`,
-			otp,
 		});
 	} catch (error) {
 		console.log(error.message);
